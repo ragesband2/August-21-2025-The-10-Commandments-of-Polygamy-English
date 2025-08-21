@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 10 Commandments of Polygamy</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .commandments-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .commandment-item {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .commandment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .commandment-number {
+            font-weight: bold;
+            color: #c0392b;
+            display: inline-block;
+            width: 25px;
+        }
+        
+        .summary-section {
+            background-color: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .click-hint {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The 10 Commandments of Polygamy</h1>
+        
+        <ul class="commandments-list">
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">1.</span> 
+                After total thyroidectomy, leave behind Ex Monogamy and Ex Bigamy
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">2.</span> 
+                Will they come back? No more! Let's just move on to polygamy here
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">3.</span> 
+                There are many fish in the sea, so when ex regrets, let's forget them
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">4.</span> 
+                They're fools, we're happy with our new ones
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">5.</span> 
+                For New Year, new ex - mind is the problem so heart can't move on
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">6.</span> 
+                When we're already moving on, let's ignore ex - why can't we move on when they break up?
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">7.</span> 
+                Leave ex alone, find someone else - if ex chases again they'll just repeat the breakup
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">8.</span> 
+                They're fools, I love Third Party Rebound Polygamy
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">9.</span> 
+                That's why I don't love Ex Monogamy and Ex Bigamy because past is past
+            </li>
+            
+            <li class="commandment-item" onclick="speakText(this.textContent)">
+                <span class="commandment-number">10.</span> 
+                Let's not dwell on the past, let's be open to new opportunities
+            </li>
+        </ul>
+        
+        <div class="summary-section" onclick="speakText(summaryText)">
+            <strong>Expanded Message:</strong><br>
+            Polygamy is a way to overcome past relationships. We no longer pay attention to ex-monogamy and ex-bigamy because the past is past. Find something better out there, don't chase them. Move on to new options and follow your heart!
+        </div>
+        
+        <p class="click-hint">* Click any commandment or summary to hear the English AI voice *</p>
+    </div>
+
+    <script>
+        // Summary text variable
+        const summaryText = "Expanded Message: Polygamy is a way to overcome past relationships. We no longer pay attention to ex-monogamy and ex-bigamy because the past is past. Find something better out there, don't chase them. Move on to new options and follow your heart!";
+        
+        // Function to speak text using Web Speech API
+        function speakText(text) {
+            // Cancel previous speech if any
+            window.speechSynthesis.cancel();
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to English
+            utterance.lang = 'en-US';
+            
+            // Optional: Adjust speaking rate and pitch for better sound
+            utterance.rate = 0.9;  // Slightly slower for clarity
+            utterance.pitch = 1.1; // Slightly higher pitch
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Initialize speech synthesis on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Page loaded. Click on any commandment or summary to hear the AI voice.");
+        });
+    </script>
+</body>
+</html>
